@@ -1,6 +1,6 @@
-The current unit suite implementation assume that each unit test create and destroy the Guice context using the JUnit annotation ```@BeforeClass``` and ```@AfterClass```.
-In order to guarantee that the assumption above is still valid, any method that are invoked inside the unit test should avoid to create a new Guice context and reuse what was provided by the single unit test. 
-This means that i.e. ```DefaultDataBusBroker``` cannot be declared static because this condition will force the application to create a new Guice context before the unit test will be executed.
+The current unit suite implementation assume that each unit test create and destroy the guice context using the JUnit annotation ```@BeforeClass``` and ```@AfterClass```.
+In order to guarantee that the assumption above is still valid, any methods that are invoked inside the unit test should avoid to create a new guice context and reuse what was provided by the single unit test. 
+This means that i.e. ```DefaultDataBusBroker``` cannot be declared static because this condition will force the application to create a new guice context before the unit test will be executed.
 
 # A pratical example
 > The unit test suite ```UseCaseSuite``` contains a set of unit test, for sake of simplicity we defined just two unit test that both use the dependency injection with Guice to grab a reference to our databus for our copybook analysis process.
@@ -31,7 +31,7 @@ public class ConfigurableTest {
   }
 }
 ```
-Each unit test then required a databus provided by the Guice Context and "injected" in the unit class.
+Each unit test then required a databus provided by the guice context and "injected" in the unit class.
 
 ```java
 public class AnalyzeCopybookCaching extends ConfigurableTest {
@@ -68,11 +68,11 @@ public class AnalyseCopybookTas {
   public CopybookSemanticContext compute() {
     SemanticContext semanticContext;
     
-    //don't declare it as static if the Guice context is shared with unit test class 
+    //don't declare it as static if the guice context is shared with unit test class 
     DATABUS.subscribe(DataEventType.CBLFETCH_EVENT, this);
     
   }
 ```
-So again, declare ```DATABUS``` static will not grantee that the Guice context defined in the unit test will be used also by the AnalyseCopybookTask class.
+So again, declare ```DATABUS``` static will not grantee that the guice context defined in the unit test will be used also by the AnalyseCopybookTask class.
 
 
