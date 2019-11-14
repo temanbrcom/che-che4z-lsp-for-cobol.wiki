@@ -73,6 +73,6 @@ public class AnalyseCopybookTas {
     
   }
 ```
-So again, declare ```DATABUS``` static will not grantee that the guice context defined in the unit test will be used also by the AnalyseCopybookTask class.
+So again, declare ```DATABUS``` static will not guarantee that the guice context defined in the unit test will be used also by the AnalyseCopybookTask class.
 
 
