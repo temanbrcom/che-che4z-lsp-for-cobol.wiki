@@ -1,9 +1,9 @@
-The current unit suite implementation assume that each unit test create and destroy the guice context using the JUnit annotation ```@BeforeClass``` and ```@AfterClass```.
-In order to guarantee that the assumption above is still valid, any methods that are invoked inside the unit test should avoid to create a new guice context and reuse what was provided by the single unit test. 
-This means that i.e. ```DefaultDataBusBroker``` cannot be declared static because this condition will force the application to create a new guice context before the unit test will be executed.
+The current unit suite implementation assumes that each unit test creates and destroys the Guice context using the JUnit annotation ```@BeforeClass``` and ```@AfterClass```.
+In order to guarantee that the assumption above is still valid, any methods that are invoked inside the unit test should avoid to create a new Guice context and reuse what was provided by the single unit test. 
+This means that i.e. ```DefaultDataBusBroker``` cannot be declared static because this condition will force the application to create a new Guice context before the unit test will be executed.
 
-# A pratical example
-> The unit test suite ```UseCaseSuite``` contains a set of unit test, for sake of simplicity we defined just two unit test that both use the dependency injection with Guice to grab a reference to our databus for our copybook analysis process.
+# A practical example
+> The unit test suite ```UseCaseSuite``` contains a set of unit tests, for sake of simplicity we defined just two unit tests that both use the dependency injection with Guice to grab a reference to our databus for our copybook analysis process.
  
 ```java
 @RunWith(Suite.class)
@@ -73,6 +73,6 @@ public class AnalyseCopybookTas {
     
   }
 ```
-So again, declare ```DATABUS``` static will not guarantee that the guice context defined in the unit test will be used also by the AnalyseCopybookTask class.
+So again, declare ```DATABUS``` static will not guarantee that the Guice context defined in the unit test will be used also by the AnalyseCopybookTask class.
 
 
